@@ -10,6 +10,17 @@ Pulse is a native macOS 14+ menu bar system monitor written in SwiftUI and AppKi
 
 The package has no third-party dependencies and does not require root access. CPU, memory, network, process discovery, and filesystem capacity collection use public macOS APIs. Thermal/GPU and disk-throughput fields use safe zero/fallback values until host-specific IOKit/IOReport providers are added; the UI remains functional when a sensor is unavailable.
 
+## Install for a client
+
+The temporary installer is [Pulse.dmg](dist/Pulse.dmg).
+
+1. Download `Pulse.dmg` and double-click it.
+2. Drag `Pulse.app` into the Mac's `Applications` folder.
+3. Open `Pulse` from `Applications`. If macOS shows a security warning, Control-click `Pulse`, choose **Open**, and confirm.
+4. Pulse runs in the menu bar. Click the waveform icon to open the controls; it does not show a normal Dock window.
+
+After installing, the downloaded DMG can be moved to the Trash. The DMG is included here temporarily for client testing; a signed release or GitHub Release asset should replace it for distribution.
+
 ## Layout
 
 - `App/` — menu bar status item and transient popover lifecycle
