@@ -8,9 +8,7 @@ struct MainPopoverView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     VStack(alignment: .leading, spacing: 10) {
                         HStack(spacing: 8) {
-                        Image(systemName: "waveform.path.ecg")
-                            .font(.system(size: 16, weight: .bold))
-                            .foregroundStyle(.blue)
+                        PulseLogoView(size: 28)
                         VStack(alignment: .leading, spacing: 1) {
                             Text("Pulse")
                                 .font(.system(size: 17, weight: .bold, design: .rounded))

@@ -39,7 +39,7 @@ import Combine
         ProcessInfo.processInfo.disableAutomaticTermination("Pulse menu-bar status item")
         NSApp.setActivationPolicy(.accessory); statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         statusItem.isVisible = true
-        statusItem.button?.image = NSImage(systemSymbolName: "waveform.path.ecg", accessibilityDescription: "Pulse Monitor")
+        statusItem.button?.image = pulseLogoImage(size: 18) ?? NSImage(systemSymbolName: "waveform.path.ecg", accessibilityDescription: "Pulse Monitor")
         statusItem.button?.image?.isTemplate = true
         statusItem.button?.toolTip = "Pulse"
         statusItem.button?.setAccessibilityLabel("Pulse system monitor")

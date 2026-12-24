@@ -17,6 +17,7 @@ RESOURCES_DIR="$CONTENTS_DIR/Resources"
 rm -rf "$APP_DIR" "$DIST_DIR/Pulse.dmg"
 mkdir -p "$MACOS_DIR" "$RESOURCES_DIR"
 cp "$BINARY_PATH" "$MACOS_DIR/Pulse"
+cp "$ROOT_DIR/Resources/pulse-logo.svg" "$RESOURCES_DIR/pulse-logo.svg"
 
 cat > "$CONTENTS_DIR/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>

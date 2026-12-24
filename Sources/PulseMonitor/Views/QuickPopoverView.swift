@@ -108,7 +108,7 @@ struct QuickPopoverView: View {
     var body: some View {
         PulseGlassEffectContainer(spacing: 8) {
             VStack(alignment: .leading, spacing: 10) {
-                HStack { Text("Pulse").font(.system(size: 18, weight: .bold, design: .rounded)); Spacer(); Image(systemName: "waveform.path.ecg").foregroundStyle(.green) }
+                HStack(spacing: 8) { PulseLogoView(size: 24); Text("Pulse").font(.system(size: 18, weight: .bold, design: .rounded)); Spacer(); Image(systemName: "waveform.path.ecg").foregroundStyle(.green) }
                 HStack {
                     RingGauge(title: "CPU", symbol: "cpu", value: cpuPercent, tint: .green, metric: .cpu, action: { openMonitoring(tab: .cpu) }, interaction: ringInteraction, isEnabled: preferences.systemMonitoringEnabled)
                     Spacer()

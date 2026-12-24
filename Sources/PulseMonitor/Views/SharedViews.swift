@@ -1,6 +1,37 @@
 import SwiftUI
 import AppKit
 
+func pulseLogoImage(size: CGFloat = 24) -> NSImage? {
+    guard let url = Bundle.main.url(forResource: "pulse-logo", withExtension: "svg"),
+          let image = NSImage(contentsOf: url) else { return nil }
+    image.size = NSSize(width: size, height: size)
+    image.isTemplate = false
+    return image
+}
+
+struct PulseLogoView: View {
+    var size: CGFloat = 24
+
+    var body: some View {
+        Group {
+            if let image = pulseLogoImage(size: size) {
+                Image(nsImage: image)
+                    .resizable()
+                    .interpolation(.high)
+                    .aspectRatio(contentMode: .fit)
+            } else {
+                Image(systemName: "waveform.path.ecg")
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .padding(size * 0.18)
+                    .foregroundStyle(.blue)
+            }
+        }
+        .frame(width: size, height: size)
+        .accessibilityLabel("Pulse")
+    }
+}
+
 func formatBinaryBytes(_ bytes: Double) -> String {
     let units = ["B", "KB", "MB", "GB", "TB"]
     var value = max(0, bytes)
